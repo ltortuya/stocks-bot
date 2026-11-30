@@ -534,3 +534,7 @@ pre-market 2026-11-26 ABORT (Thanksgiving) — env vars MISSING: ALPACA_API_KEY,
 ---
 ## 2026-11-27 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-11-27 ABORTED: missing env vars ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. No .env created (cloud routine). Check environment config.
+
+---
+## 2026-11-30 11:11 UTC (fallback — Telegram not configured)
+pre-market 2026-11-30 ABORTED: missing env vars ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Routine credentials not injected. SPY GTC stop expires TODAY — stop coverage lost unless creds restored now.
