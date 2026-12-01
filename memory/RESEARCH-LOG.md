@@ -4998,3 +4998,17 @@ None. **Rationale:** The CPI binary at 8:30 ET is a **pre-market event**, not an
 
 ### Decision
 **ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 19+ trading days with no API touch. **SPY stop-expiry in 2 trading sessions — last chance Mon 11/30 pre-market.**
+
+## 2026-12-01 — Pre-market Research — ABORT
+
+**ABORT:** env vars not set in routine process. `alpaca.sh account` exited with "ALPACA_API_KEY not set in environment" (real wrapper refusal, not false-MISSING). Shell loop confirmed all 5 vars (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID) MISSING. 17th consecutive pre-market abort since 10/30 under RESEARCH-LOG commit numbering (11/27 and 11/30 pre-market aborts landed in telegram-fallback commits only — 6b35223, 210c00c — not here; this 12/01 entry is the first new RESEARCH-LOG write since 11/26). Weekend 11/28-11/29 bridged with no fires. Last successful run: 10/30.
+
+- Alpaca state: UNREAD today. Last known (10/30 EOD): equity ~$98,114 (-1.89% vs $100K), 2 positions (SPY 26 @ $758.54, XLE 214 @ $69.80), deployment ~35.3%, cash $63,471.96, 0 daytrades, 2 open GTC trails on last read (SPY stop $720.31 exp 2026-11-30, XLE stop $63.10 exp 2027-01-28).
+- Perplexity: not callable; no market context pulled.
+- Telegram: fallback (local file) — creds missing; alert appended to DAILY-SUMMARY.md naming all 5 missing vars.
+- No trades, no stop changes, no conditionals authored. XLE GTC stop persists on Alpaca's side regardless of routine state (exp 2027-01-28).
+- **SPY GTC stop expired Mon 2026-11-30.** No pre-market routine with API access was available on Mon 11/30 to re-place it (11/30 pre-market aborted on the same env-var pattern — commit 210c00c telegram fallback only, no RESEARCH-LOG entry). Starting today the 26-share SPY position (~$19.7K at entry) is running **NAKED** into FOMC 12/8-9 (7 days). This is the foreseen critical state from 11/23-11/26 entries.
+- Macro backdrop unread: CPI 11/10, PPI 11/13 missed; **FOMC 12/8-9 in 7 days** — meeting carries binary risk to a naked SPY position with no manual stop in routine reach.
+
+### Decision
+**ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 20+ trading days with no API touch. **SPY stop expiry fired 11/30 — position is now naked.** Only user intervention can re-place the SPY GTC trail before FOMC.
