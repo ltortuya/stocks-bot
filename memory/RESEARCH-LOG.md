@@ -5012,3 +5012,17 @@ None. **Rationale:** The CPI binary at 8:30 ET is a **pre-market event**, not an
 
 ### Decision
 **ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 20+ trading days with no API touch. **SPY stop expiry fired 11/30 — position is now naked.** Only user intervention can re-place the SPY GTC trail before FOMC.
+
+## 2026-12-07 — Pre-market Research — ABORT
+
+**ABORT:** env vars not set in routine process. `alpaca.sh account` exited with "ALPACA_API_KEY not set in environment" (real wrapper refusal, not false-MISSING). Shell loop confirmed all 5 vars (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID) MISSING. 18th consecutive pre-market abort since 10/30 under RESEARCH-LOG commit numbering (12/02, 12/03, 12/04 pre-market aborts landed in telegram-fallback commits only — d8d777b, 59cfa72, 6162541 — not here; this 12/07 entry is the first new RESEARCH-LOG write since 12/01). Weekend 12/05-12/06 bridged with no fires. Last successful run: 10/30.
+
+- Alpaca state: UNREAD today. Last known (10/30 EOD): equity ~$98,114 (-1.89% vs $100K), 2 positions (SPY 26 @ $758.54, XLE 214 @ $69.80), deployment ~35.3%, cash $63,471.96, 0 daytrades. XLE GTC stop $63.10 exp 2027-01-28 persists on Alpaca's side; **SPY GTC stop expired 11/30 — position naked for 5 trading days now (12/01, 12/02, 12/03, 12/04, 12/07)**.
+- Perplexity: not callable; no market context pulled.
+- Telegram: fallback (local file) — creds missing; alert appended to DAILY-SUMMARY.md naming all 5 missing vars.
+- No trades, no stop changes, no conditionals authored. XLE stop persists; SPY runs naked.
+- **FOMC 12/8-9 starts TOMORROW** (1 calendar day). Today is the last pre-market routine before the meeting. Decision on rates lands Wed 12/9 afternoon. A naked 26-share SPY position (~$19.7K at entry, ~$19.7K-$20K mark) carries binary FOMC risk with no manual stop in routine reach. If plumbing stays broken through Wed, the position absorbs the full FOMC gap in both directions.
+- Macro backdrop unread: CPI 11/10, PPI 11/13 missed; last fresh macro read is 10/30 (ECI, XOM/CVX beats, AMZN/INTC guide miss). Tomorrow's FOMC is the first major event unread without any pre-event research.
+
+### Decision
+**ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 25+ trading days with no API touch. **SPY naked into FOMC tomorrow.** Only user intervention can re-place the SPY GTC trail before the Wed 12/9 rate decision.

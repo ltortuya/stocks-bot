@@ -554,3 +554,7 @@ pre-market 2026-12-03 ABORT: env vars missing (ALPACA_API_KEY, ALPACA_SECRET_KEY
 ---
 ## 2026-12-04 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-12-04 ABORT: env vars missing — ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. No .env created. Routine exited at STEP 0.
+
+---
+## 2026-12-07 11:10 UTC (fallback — Telegram not configured)
+pre-market 2026-12-07 ABORT: env vars missing (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID). 18th consecutive abort since 10/30. SPY stop expired 11/30 — position running naked into FOMC 12/8-9 (1 day).
