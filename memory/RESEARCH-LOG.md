@@ -5026,3 +5026,18 @@ None. **Rationale:** The CPI binary at 8:30 ET is a **pre-market event**, not an
 
 ### Decision
 **ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 25+ trading days with no API touch. **SPY naked into FOMC tomorrow.** Only user intervention can re-place the SPY GTC trail before the Wed 12/9 rate decision.
+
+## 2026-12-08 — Pre-market Research — ABORT (FOMC Day 1)
+
+**ABORT:** env vars not set in routine process. `alpaca.sh account` exited with "ALPACA_API_KEY not set in environment" (real wrapper refusal). Shell loop confirmed all 5 vars (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID) MISSING. 19th consecutive pre-market abort since 10/30 under RESEARCH-LOG commit numbering. Last successful run: 10/30. Most recent commits: 220c365 11/20, 6c51276 11/23, 0bf8647 11/24, 5a340a2 11/25, 03e9e8f 11/26, 48cf4ca 12/01, 6162541 12/04 "3rd day", 43b32db 12/07 "18th" (on detached HEAD, not yet pushed to main).
+
+- Alpaca state: UNREAD today. Last known (10/30 EOD): equity ~$98,114 (-1.89% vs $100K), 2 positions (SPY 26 @ $758.54, XLE 214 @ $69.80), deployment ~35.3%, cash $63,471.96, 0 daytrades. XLE GTC stop $63.10 exp 2027-01-28 persists on Alpaca's side; **SPY GTC stop expired 11/30 — position naked for 6 trading days now (12/01, 12/02, 12/03, 12/04, 12/07, and today 12/08)**.
+- Perplexity: not callable; no market context pulled.
+- Telegram: fallback (local file) — creds missing; alert appended to DAILY-SUMMARY.md naming all 5 missing vars.
+- No trades, no stop changes, no conditionals authored. XLE stop persists; SPY runs naked.
+- **FOMC Day 1 TODAY.** Rate decision + SEP + Powell presser land tomorrow Wed 12/9 ~2pm ET. Last pre-market routine before the decision (tomorrow's pre-market fires after the Tuesday session closes but before Wed open — still pre-decision; the actual rate print hits during cash hours). Naked SPY carries the full binary gap through the next ~30 trading hours. XLE naked into oil/USD reaction to the rate path.
+- Macro backdrop unread since 10/30: CPI 11/10, PPI 11/13, Nov NFP (assumed 12/05), ISMs, retail sales all missed. Zero fresh macro input into FOMC call.
+- Repo housekeeping: HEAD detached one commit ahead of main (43b32db 12/07 ABORT never pushed). Today's commit will fast-forward main onto HEAD and push both.
+
+### Decision
+**ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 26+ trading days with no API touch. **SPY naked into FOMC decision (~30 hours away).** Only user intervention can re-place the SPY GTC trail before Wed 12/9 ~2pm ET.
