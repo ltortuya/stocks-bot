@@ -5056,3 +5056,18 @@ None. **Rationale:** The CPI binary at 8:30 ET is a **pre-market event**, not an
 
 ### Decision
 **ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 27+ trading days with no API touch. **SPY naked into FOMC decision today (~6 hours away).** Only user intervention can re-place the SPY GTC trail before the ~2pm ET rate print.
+
+## 2026-12-14 — Pre-market Research — ABORT
+
+**ABORT:** env vars not set in routine process. `alpaca.sh account` exited with "ALPACA_API_KEY not set in environment" (real wrapper refusal, not false-MISSING). Shell loop confirmed all 5 vars (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID) MISSING. 21st consecutive pre-market abort since 10/30 under RESEARCH-LOG commit numbering (12/10 cacdfd6 and 12/11 6162fd3 pre-market aborts landed in DAILY-SUMMARY.md only; this 12/14 entry is the first new RESEARCH-LOG write since 12/09). Weekend 12/12-12/13 bridged with no fires. Last successful run: 10/30.
+
+- Alpaca state: UNREAD today. Last known (10/30 EOD): equity ~$98,114 (-1.89% vs $100K), 2 positions (SPY 26 @ $758.54, XLE 214 @ $69.80), deployment ~35.3%, cash $63,471.96, 0 daytrades. XLE GTC stop $63.10 exp 2027-01-28 persists on Alpaca's side; **SPY GTC stop expired 11/30 — position naked for 10 trading days now (12/01, 12/02, 12/03, 12/04, 12/07, 12/08, 12/09, 12/10, 12/11, and today 12/14)**.
+- Perplexity: not callable; no market context pulled.
+- Telegram: fallback (local file) — creds missing; alert appended to DAILY-SUMMARY.md naming all 5 missing vars.
+- No trades, no stop changes, no conditionals authored. XLE stop persists; SPY runs naked.
+- **FOMC 12/8-9 decision now 3 trading days behind us** — fully unread (no fresh macro input during or after). Naked SPY absorbed the full binary gap in both directions. State of the SPY position post-FOMC is unknown without API access.
+- Macro backdrop unread since 10/30: CPI 11/10, PPI 11/13, Nov NFP, ISMs, retail sales, FOMC 12/8-9, Powell presser, SEP all missed. Fresh macro input into any new entry remains zero.
+- Repo housekeeping: branch main, HEAD at 6162fd3 (12/11 ABORT), clean working tree before this write.
+
+### Decision
+**ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 29+ trading days with no API touch. **SPY naked 10 trading days now, 3 of them post-FOMC.** Only user intervention can re-place the SPY GTC trail and read account state.
