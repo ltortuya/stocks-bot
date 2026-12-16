@@ -582,3 +582,7 @@ pre-market 2026-12-14 ABORT: ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_K
 ---
 ## 2026-12-15 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-12-15 ABORT: env vars MISSING — ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Cannot run wrappers. Routine exited without trading or research.
+
+---
+## 2026-12-16 11:10 UTC (fallback — Telegram not configured)
+pre-market HALT 2026-12-16: env vars MISSING — ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Routine aborted; no research logged, no trades.
