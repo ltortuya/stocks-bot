@@ -614,3 +614,7 @@ stocks-bot 2026-12-24 pre-market ABORT: missing env vars (ALPACA_API_KEY, ALPACA
 ---
 ## 2026-12-25 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-12-25: aborting — env vars missing: ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Also: US markets closed for Christmas.
+
+---
+## 2026-12-28 11:10 UTC (fallback — Telegram not configured)
+pre-market 2026-12-28: ALL env vars MISSING (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID). Routine aborted — check routine config.
