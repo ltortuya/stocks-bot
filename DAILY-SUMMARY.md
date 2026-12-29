@@ -618,3 +618,7 @@ pre-market 2026-12-25: aborting — env vars missing: ALPACA_API_KEY, ALPACA_SEC
 ---
 ## 2026-12-28 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-12-28: ALL env vars MISSING (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID). Routine aborted — check routine config.
+
+---
+## 2026-12-29 11:10 UTC (fallback — Telegram not configured)
+stocks-bot pre-market 2026-12-29 ABORT: 5 env vars MISSING (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID). 28th consecutive pre-market abort since 10/30. SPY naked 19 trading days (12 post-FOMC).
