@@ -5134,3 +5134,19 @@ None. **Rationale:** The CPI binary at 8:30 ET is a **pre-market event**, not an
 
 ### Decision
 **ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 41+ trading days with no API touch. **SPY naked 19 trading days now, 14 of them post-FOMC.** Only user intervention can re-place the SPY GTC trail and read account state.
+
+## 2026-12-31 — Pre-market Research — ABORT (NYE, year-end full session)
+
+**ABORT:** env vars not set in routine process. `alpaca.sh account` exited with "ALPACA_API_KEY not set in environment" (real wrapper refusal, not false-MISSING). Shell loop confirmed all 5 vars (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID) MISSING. 30th consecutive pre-market abort since 10/30 under commit-chain numbering (12/29 was #28 in RESEARCH-LOG, 12/30 was #29 via DAILY-SUMMARY-only commit `60da4de` — no RESEARCH-LOG entry authored 12/30). Last successful run: 10/30. Most recent commits: 1636e14 12/29 "28th" (last RESEARCH-LOG write), 60da4de 12/30 "29th" (DAILY-SUMMARY-only).
+
+- Alpaca state: UNREAD today. Last known (10/30 EOD): equity ~$98,114 (-1.89% vs $100K), 2 positions (SPY 26 @ $758.54, XLE 214 @ $69.80), deployment ~35.3%, cash $63,471.96, 0 daytrades. XLE GTC stop $63.10 exp 2027-01-28 persists on Alpaca's side; **SPY GTC stop expired 11/30 — position naked for 21 trading days now (12/01, 12/02, 12/03, 12/04, 12/07, 12/08, 12/09, 12/10, 12/11, 12/14, 12/15, 12/16, 12/17, 12/18, 12/21, 12/22, 12/23, 12/24, 12/28, 12/29, 12/30, and today 12/31)**.
+- Perplexity: not callable; no market context pulled.
+- Telegram: fallback (local file) — creds missing; alert appended to DAILY-SUMMARY.md naming all 5 missing vars.
+- No trades, no stop changes, no conditionals authored. XLE stop persists; SPY runs naked.
+- **FOMC 12/8-9 now 16 trading days behind us** — fully unread. SPY post-FOMC state unknown without API access.
+- **Year-end close:** Thu 12/31 is a full NYSE session (no scheduled early close; 2026 holiday calendar had only 12/24 as half-day). Fri 2027-01-01 New Year's Day closed; next session Mon 2027-01-05 (Jan 2 is Friday but NYSE does not observe; verify in next pre-market). Low-volume tape; year-end tax-loss + window-dressing crosscurrents; Santa-rally window finishing today.
+- Macro backdrop unread since 10/30: CPI 11/10, PPI 11/13, Nov NFP, ISMs, retail sales, FOMC 12/8-9, Powell presser, SEP all missed. Fresh macro input into any new entry remains zero.
+- Repo housekeeping: branch main, HEAD at 60da4de (12/30 ABORT, DAILY-SUMMARY-only), DAILY-SUMMARY.md modified locally (today's telegram fallback) before this write.
+
+### Decision
+**ABORT.** No action possible. Env plumbing needs user fix before any routine can execute. 43+ trading days with no API touch (full Q4-close bridge). **SPY naked 21 trading days now, 16 of them post-FOMC; final session of 2026 closes with position uncovered.** Only user intervention can re-place the SPY GTC trail and read account state. Year-end snapshot (equity, YTD vs SPY benchmark, Phase-6 Q4 P&L) cannot be computed without API access — defer to first successful routine of 2027.

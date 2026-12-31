@@ -626,3 +626,7 @@ stocks-bot pre-market 2026-12-29 ABORT: 5 env vars MISSING (ALPACA_API_KEY, ALPA
 ---
 ## 2026-12-30 11:10 UTC (fallback — Telegram not configured)
 pre-market 2026-12-30: ABORT — env vars missing: ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Routine secrets not propagated to this run.
+
+---
+## 2026-12-31 11:10 UTC (fallback — Telegram not configured)
+pre-market abort 2026-12-31: all 5 env vars MISSING (ALPACA_API_KEY, ALPACA_SECRET_KEY, PERPLEXITY_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID). 29th consecutive abort since 10/30. SPY naked 20 trading days (14 post-FOMC); XLE GTC 3.10 exp 2027-01-28 persists. User env fix required.
